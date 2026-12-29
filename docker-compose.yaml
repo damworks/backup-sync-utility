@@ -1,0 +1,15 @@
+services:
+  backup-db:
+    build: .
+    image: backup-sync-utility
+    env_file: .env
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - backup-data:/var/backups/mysql
+      - backup-logs:/app/logs
+    # Usage: docker compose run --rm backup-db
+    # With options: docker compose run --rm backup-db --dry-run
+
+volumes:
+  backup-data:
+  backup-logs:

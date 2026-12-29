@@ -1,0 +1,9 @@
+.env
+.git/
+.venv/
+venv/
+logs/
+*.sql
+*.sql.gz
+.idea/
+__pycache__/

@@ -1,0 +1,10 @@
+.env
+config.yaml
+credentials.json
+.venv/
+venv/
+logs/
+*.sql
+*.sql.gz
+__pycache__/
+.idea/
