@@ -37,10 +37,13 @@ def _rotate_local(config: AppConfig) -> bool:
     for db_name in config.database.names:
         db_dir = backup_dir / db_name
         if not db_dir.is_dir():
+            log.info("Local rotation: no directory for '%s', nothing to rotate", db_name)
             continue
         try:
             files = sorted(db_dir.iterdir(), key=lambda f: f.stat().st_mtime)
             to_delete = files[:-keep] if len(files) > keep else []
+            if not to_delete:
+                log.info("Local rotation for '%s': %d file(s), nothing to delete (keep %d)", db_name, len(files), keep)
             for f in to_delete:
                 if config.dry_run:
                     log.info("[DRY-RUN] Would delete local %s", f)
@@ -64,6 +67,8 @@ def _rotate_ftp(config: AppConfig) -> bool:
                 try:
                     files = handler.list_files(remote_dir)
                     to_delete = files[:-keep] if len(files) > keep else []
+                    if not to_delete:
+                        log.info("FTP rotation for '%s': %d file(s), nothing to delete (keep %d)", db_name, len(files), keep)
                     for f in to_delete:
                         if config.dry_run:
                             log.info("[DRY-RUN] Would delete FTP:%s", f)
@@ -89,6 +94,8 @@ def _rotate_sftp(config: AppConfig) -> bool:
                 try:
                     files = handler.list_files(remote_dir)
                     to_delete = files[:-keep] if len(files) > keep else []
+                    if not to_delete:
+                        log.info("SFTP rotation for '%s': %d file(s), nothing to delete (keep %d)", db_name, len(files), keep)
                     for f in to_delete:
                         if config.dry_run:
                             log.info("[DRY-RUN] Would delete SFTP:%s", f)
@@ -113,6 +120,8 @@ def _rotate_google_drive(config: AppConfig) -> bool:
                 try:
                     file_ids = handler.list_files(db_name)
                     to_delete = file_ids[:-keep] if len(file_ids) > keep else []
+                    if not to_delete:
+                        log.info("Google Drive rotation for '%s': %d file(s), nothing to delete (keep %d)", db_name, len(file_ids), keep)
                     for file_id in to_delete:
                         if config.dry_run:
                             log.info("[DRY-RUN] Would delete Google Drive file %s", file_id)
