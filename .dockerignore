@@ -2,7 +2,9 @@
 .git/
 .venv/
 venv/
+log/
 logs/
+*.log
 *.sql
 *.sql.gz
 .idea/

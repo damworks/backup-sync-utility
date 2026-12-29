@@ -3,7 +3,9 @@ config.yaml
 credentials.json
 .venv/
 venv/
+log/
 logs/
+*.log
 *.sql
 *.sql.gz
 __pycache__/
