@@ -8,11 +8,13 @@ env_get() {
   grep -E "^$1=" .env 2>/dev/null | tail -n1 | cut -d= -f2- | sed -E "s/^[\"']//; s/[\"']$//"
 }
 
+LOGDIR="${CRON_LOG_DIR:-$(env_get CRON_LOG_DIR)}"
+LOGDIR="${LOGDIR:-log}"
 RETENTION="${CRON_LOG_RETENTION_DAYS:-$(env_get CRON_LOG_RETENTION_DAYS)}"
 RETENTION="${RETENTION:-30}"
 
-LOGFILE="log/$(date +%F).log"
-mkdir -p log
+LOGFILE="$LOGDIR/$(date +%F).log"
+mkdir -p "$LOGDIR"
 
 # Prevent concurrent runs
 exec 9>/tmp/backup-sync-utility.lock
@@ -21,7 +23,7 @@ flock -n 9 || { echo "$(date '+%F %T') already running, skipping" >> "$LOGFILE";
 # Log rotation: delete daily logs older than RETENTION days
 if [[ "$RETENTION" =~ ^[0-9]+$ ]]; then
   if [ "$RETENTION" -gt 0 ]; then
-    find log -maxdepth 1 -type f -name '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].log' \
+    find "$LOGDIR" -maxdepth 1 -type f -name '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].log' \
       -mtime +"$RETENTION" -delete
   fi
 else
