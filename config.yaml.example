@@ -1,41 +1,41 @@
 database:
-  host: "${DB_HOST}"
+  host: ${DB_HOST}
   port: ${DB_PORT}
-  user: "${DB_USER}"
-  password: "${DB_PASSWORD}"
+  user: ${DB_USER}
+  password: ${DB_PASSWORD}
   names:
     - your_database
     - another_database
 
 backup:
-  path: "${BACKUP_PATH}"
+  path: ${BACKUP_PATH}
   compress: true
 
 sync:
   ftp:
     enabled: false
-    host: "${FTP_HOST}"
+    host: ${FTP_HOST}
     port: ${FTP_PORT}
-    user: "${FTP_USER}"
-    password: "${FTP_PASSWORD}"
-    path: "${FTP_PATH}"
+    user: ${FTP_USER}
+    password: ${FTP_PASSWORD}
+    path: ${FTP_PATH}
 
   sftp:
     enabled: false
-    host: "${SFTP_HOST}"
+    host: ${SFTP_HOST}
     port: ${SFTP_PORT}
-    user: "${SFTP_USER}"
-    password: "${SFTP_PASSWORD}"
-    key_path: "${SFTP_KEY_PATH}"
-    path: "${SFTP_PATH}"
+    user: ${SFTP_USER}
+    password: ${SFTP_PASSWORD}
+    key_path: ${SFTP_KEY_PATH}
+    path: ${SFTP_PATH}
     # false = RejectPolicy (default, requires host in known_hosts)
     # true  = WarningPolicy (accepts unknown hosts with a warning)
     accept_unknown_hosts: false
 
   google_drive:
     enabled: false
-    credentials_file: "${GDRIVE_CREDENTIALS}"
-    folder_id: "${GDRIVE_FOLDER_ID}"
+    credentials_file: ${GDRIVE_CREDENTIALS}
+    folder_id: ${GDRIVE_FOLDER_ID}
 
 rotation:
   local:
@@ -53,8 +53,8 @@ rotation:
 
 telegram:
   enabled: false
-  bot_token: "${TELEGRAM_BOT_TOKEN}"
-  chat_id: "${TELEGRAM_CHAT_ID}"
+  bot_token: ${TELEGRAM_BOT_TOKEN}
+  chat_id: ${TELEGRAM_CHAT_ID}
 
 logging:
   level: INFO
