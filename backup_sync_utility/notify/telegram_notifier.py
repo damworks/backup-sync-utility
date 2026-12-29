@@ -66,5 +66,5 @@ class TelegramNotifier:
                 log.info("Telegram notification sent")
             else:
                 log.warning("Telegram API returned %d: %s", resp.status_code, resp.text)
-        except Exception:
-            log.warning("Failed to send Telegram notification", exc_info=True)
+        except Exception as exc:
+            log.warning("Failed to send Telegram notification: %s", exc)
