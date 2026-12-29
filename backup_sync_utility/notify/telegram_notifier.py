@@ -9,8 +9,9 @@ log = logging.getLogger("backup_sync_utility.notify")
 
 
 class TelegramNotifier:
-    def __init__(self, config: TelegramConfig) -> None:
+    def __init__(self, config: TelegramConfig, dry_run: bool = False) -> None:
         self._config = config
+        self._dry_run = dry_run
 
     @property
     def enabled(self) -> bool:
@@ -19,9 +20,10 @@ class TelegramNotifier:
     def send_success(self, dump_files: list[Path]) -> None:
         if not self.enabled:
             return
+        prefix = "[DRY-RUN] " if self._dry_run else ""
         file_list = "\n".join(f"- {f.name}" for f in dump_files)
         message = (
-            "<b>Backup completed successfully</b>\n\n"
+            f"<b>{prefix}Backup completed successfully</b>\n\n"
             f"Files:\n<pre>{file_list}</pre>"
         )
         self._send(message)
@@ -29,8 +31,9 @@ class TelegramNotifier:
     def send_failure(self, error: str) -> None:
         if not self.enabled:
             return
+        prefix = "[DRY-RUN] " if self._dry_run else ""
         message = (
-            "<b>Backup failed</b>\n\n"
+            f"<b>{prefix}Backup failed</b>\n\n"
             f"Error:\n<code>{error}</code>"
         )
         self._send(message)
@@ -38,10 +41,11 @@ class TelegramNotifier:
     def send_partial(self, dump_files: list[Path], errors: list[str]) -> None:
         if not self.enabled:
             return
+        prefix = "[DRY-RUN] " if self._dry_run else ""
         file_list = "\n".join(f"- {f.name}" for f in dump_files) if dump_files else "None"
         error_list = "\n".join(f"- {e}" for e in errors)
         message = (
-            "<b>Backup completed with errors</b>\n\n"
+            f"<b>{prefix}Backup completed with errors</b>\n\n"
             f"Files:\n<pre>{file_list}</pre>\n\n"
             f"Errors:\n<code>{error_list}</code>"
         )

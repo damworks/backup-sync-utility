@@ -45,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
         backup_count=config.logging.backup_count,
     )
 
-    notifier = TelegramNotifier(config.telegram)
+    notifier = TelegramNotifier(config.telegram, dry_run=config.dry_run)
     has_errors = False
 
     if config.dry_run:
